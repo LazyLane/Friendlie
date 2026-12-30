@@ -120,7 +120,7 @@ public class GuiRequests extends GuiScreen {
     }
 
     @Override
-    protected void handleMouseInput() throws IOException {
+    public void handleMouseInput() throws IOException {
         super.handleMouseInput();
         int wheel = Mouse.getEventDWheel();
         if (wheel != 0) {

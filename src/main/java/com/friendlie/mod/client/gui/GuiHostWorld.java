@@ -56,7 +56,7 @@ public class GuiHostWorld extends GuiScreen {
     }
 
     @Override
-    protected void handleMouseInput() throws java.io.IOException {
+    public void handleMouseInput() throws java.io.IOException {
         super.handleMouseInput();
         int wheel = Mouse.getEventDWheel();
         if (wheel != 0) {
