@@ -1,0 +1,64 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = mod_version
+group = mod_group
+archivesBaseName = 'Friendlie'
+
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    version = "${minecraft_version}-${forge_version}"
+    runDir = 'run'
+    mappings = 'snapshot_20171003'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+}
+
+if (project.hasProperty('friendlieJava17Home')) {
+    def java8Home = file(project.property('friendlieJava8Home'))
+    def java17Home = file(project.property('friendlieJava17Home'))
+    def java8Runtime = new File(java8Home, 'jre/lib/rt.jar')
+    def java17Compiler = new File(java17Home, 'bin/javac')
+
+    if (!java8Runtime.isFile()) {
+        throw new GradleException("Java 8 runtime archive was not found: ${java8Runtime}")
+    }
+    if (!java17Compiler.isFile()) {
+        throw new GradleException("Java 17 compiler was not found: ${java17Compiler}")
+    }
+
+    compileJava {
+        options.fork = true
+        options.forkOptions.executable = java17Compiler.absolutePath
+        options.compilerArgs += ['-bootclasspath', java8Runtime.absolutePath]
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', minecraft_version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': minecraft_version
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
