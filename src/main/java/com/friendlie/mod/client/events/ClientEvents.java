@@ -19,6 +19,7 @@ import org.apache.logging.log4j.Logger;
 
 public class ClientEvents {
     private static final Logger LOGGER = LogManager.getLogger(FriendlieMod.MOD_ID);
+    private static final int VANILLA_MULTIPLAYER_BUTTON_ID = 2;
     private static final int SERVERS_BUTTON_ID = 19001;
     private static final int FRIENDS_BUTTON_ID = 19002;
     private GuiScreen promptParent;
@@ -28,7 +29,7 @@ public class ClientEvents {
         if (!(event.getGui() instanceof GuiMainMenu)) return;
         GuiButton multiplayer = null;
         for (GuiButton button : event.getButtonList()) {
-            if (button.id == 1) {
+            if (button.id == VANILLA_MULTIPLAYER_BUTTON_ID) {
                 multiplayer = button;
                 break;
             }
