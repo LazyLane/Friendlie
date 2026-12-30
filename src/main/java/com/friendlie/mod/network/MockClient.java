@@ -2,16 +2,12 @@ package com.friendlie.mod.network;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 public final class MockClient implements FriendlieClient {
-    private static final UUID ALEX_ID = UUID.fromString("c06f8906-4c8a-4911-9c29-ea1dbd1aab82");
-    private static final UUID STEVE_ID = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
-
     private final List<Friend> friends = new ArrayList<Friend>();
     private final List<FriendRequest> incoming = new ArrayList<FriendRequest>();
     private final List<FriendRequest> outgoing = new ArrayList<FriendRequest>();
@@ -25,12 +21,6 @@ public final class MockClient implements FriendlieClient {
 
     public MockClient(String localPlayerName) {
         this.localPlayerName = localPlayerName;
-        friends.add(new Friend(ALEX_ID, "Alex", "Online"));
-        friends.add(new Friend(STEVE_ID, "Steve", "Offline"));
-        incoming.add(new FriendRequest("request-" + nextId++, UUID.randomUUID(), "Builder"));
-        outgoing.add(new FriendRequest("request-" + nextId++, UUID.randomUUID(), "RedstoneFan"));
-        invites.add(new PartyInvite("invite-" + nextId++, ALEX_ID, "Alex",
-                System.currentTimeMillis() + 300000L));
     }
 
     @Override public List<Friend> getFriends() { return new ArrayList<Friend>(friends); }
@@ -43,13 +33,7 @@ public final class MockClient implements FriendlieClient {
 
     @Override
     public List<PartyInvite> getIncomingPartyInvites() {
-        long now = System.currentTimeMillis();
-        for (Iterator<PartyInvite> it = invites.iterator(); it.hasNext();) {
-            if (it.next().expiresAt <= now) {
-                it.remove();
-            }
-        }
-        return new ArrayList<PartyInvite>(invites);
+        return new ArrayList<PartyInvite>();
     }
 
     @Override

@@ -10,6 +10,7 @@ public class GuiWarpPrompt extends GuiScreen {
     private final FriendlieClient.WarpTarget target;
     private final long expiresAt;
     private String error = "";
+    private boolean autoConnectAttempted;
 
     public GuiWarpPrompt(GuiScreen parent, FriendlieClient.WarpTarget target) {
         this.parent = parent;
@@ -20,7 +21,7 @@ public class GuiWarpPrompt extends GuiScreen {
     @Override
     public void initGui() {
         buttonList.clear();
-        buttonList.add(new GuiButton(0, width / 2 - 100, height / 2 + 8, 98, 20, "Join"));
+        buttonList.add(new GuiButton(0, width / 2 - 100, height / 2 + 8, 98, 20, "Join now"));
         buttonList.add(new GuiButton(1, width / 2 + 2, height / 2 + 8, 98, 20, "Cancel"));
     }
 
@@ -30,6 +31,10 @@ public class GuiWarpPrompt extends GuiScreen {
             mc.displayGuiScreen(parent);
             return;
         }
+        connect();
+    }
+
+    private void connect() {
         try {
             String host;
             String portText;
@@ -55,15 +60,22 @@ public class GuiWarpPrompt extends GuiScreen {
     @Override
     public void updateScreen() {
         super.updateScreen();
-        if (System.currentTimeMillis() >= expiresAt) mc.displayGuiScreen(parent);
+        if (!autoConnectAttempted && System.currentTimeMillis() >= expiresAt) {
+            autoConnectAttempted = true;
+            connect();
+        }
     }
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
         long seconds = Math.max(0L, (expiresAt - System.currentTimeMillis() + 999L) / 1000L);
-        drawCenteredString(fontRenderer, "Party leader started a world. Join in " + seconds + "s?",
+        drawCenteredString(fontRenderer, "Friendlie destination: " + target.endpoint,
                 width / 2, height / 2 - 18, 0xFFFFFF);
+        if (!autoConnectAttempted) {
+            drawCenteredString(fontRenderer, "Connecting in " + seconds + "s",
+                    width / 2, height / 2 - 6, 0xAAAAAA);
+        }
         if (!error.isEmpty()) drawCenteredString(fontRenderer, error, width / 2, height / 2 + 38, 0xFF5555);
         super.drawScreen(mouseX, mouseY, partialTicks);
     }

@@ -3,6 +3,7 @@ package com.friendlie.mod.client.events;
 import com.friendlie.mod.FriendlieMod;
 import com.friendlie.mod.network.FriendlieClient;
 import com.friendlie.mod.network.FriendlieClientProvider;
+import com.friendlie.mod.state.FriendlieConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.world.GameType;
@@ -40,15 +41,19 @@ public class HostSessionController {
 
         waitingForIntegratedServer = false;
         try {
+            String publicHost = FriendlieConfig.publicHost().trim();
+            if (publicHost.isEmpty()) {
+                throw new IllegalStateException("Set hosting.publicHost and forward the LAN port to host online.");
+            }
             String port = server.shareToLAN(GameType.SURVIVAL, false);
             if (port == null) throw new IllegalStateException("Minecraft could not open the world to LAN.");
+            if (publicHost.indexOf(':') >= 0 && !publicHost.startsWith("[")) {
+                publicHost = "[" + publicHost + "]";
+            }
             FriendlieClient client = FriendlieClientProvider.get();
             FriendlieClient.WarpTarget target = client.registerHostedSession(allowedPlayers,
-                    "localhost:" + port);
-            FriendlieClient.Party party = client.getParty();
-            if (party != null && party.leader.equals(minecraft.getSession().getUsername())) {
-                client.broadcastWarp(target);
-            }
+                    publicHost + ":" + port);
+            client.broadcastWarp(target);
             allowedPlayers = Collections.emptySet();
         } catch (RuntimeException ex) {
             LOGGER.error("Friendlie could not register the hosted session.", ex);

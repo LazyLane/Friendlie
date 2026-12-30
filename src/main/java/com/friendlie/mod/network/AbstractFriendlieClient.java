@@ -7,7 +7,7 @@ import java.util.UUID;
 public abstract class AbstractFriendlieClient implements FriendlieClient {
     protected UnsupportedOperationException unavailable() {
         return new UnsupportedOperationException(
-                "Friendlie backend is not configured. Enable useMockBackend or deploy a backend.");
+                "Friendlie backend is unavailable. Set backendUrl to a running Friendlie server.");
     }
 
     @Override public List<Friend> getFriends() { throw unavailable(); }

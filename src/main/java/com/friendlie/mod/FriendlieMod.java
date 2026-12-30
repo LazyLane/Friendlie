@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = FriendlieMod.MOD_ID, name = "Friendlie", version = "1.0.0",
+@Mod(modid = FriendlieMod.MOD_ID, name = "Friendlie", version = "1.1.0",
         acceptedMinecraftVersions = "[1.12.2]")
 public class FriendlieMod {
     public static final String MOD_ID = "friendlie";
