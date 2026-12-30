@@ -60,7 +60,7 @@ public class GuiFriendPicker extends GuiScreen {
             } catch (RuntimeException ex) {
                 HostSessionController.cancelPending();
                 message = "Could not start hosting: " + ex.getMessage();
-            } catch (net.minecraft.world.storage.AnvilConverterException ex) {
+            } catch (Exception ex) {
                 HostSessionController.cancelPending();
                 message = "Could not load the selected world: " + ex.getMessage();
             }

@@ -2,8 +2,8 @@ package com.friendlie.mod.client.gui;
 
 import com.friendlie.mod.network.FriendlieClient;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiConnecting;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.multiplayer.GuiConnecting;
 
 public class GuiWarpPrompt extends GuiScreen {
     private final GuiScreen parent;

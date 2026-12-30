@@ -2,7 +2,6 @@ package com.friendlie.mod.client.gui;
 
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.world.storage.AnvilConverterException;
 import net.minecraft.world.storage.WorldSummary;
 import org.lwjgl.input.Mouse;
 
@@ -25,7 +24,7 @@ public class GuiHostWorld extends GuiScreen {
         buttonList.clear();
         try {
             worlds = mc.getSaveLoader().getSaveList();
-        } catch (AnvilConverterException ex) {
+        } catch (Exception ex) {
             worlds = Collections.emptyList();
             message = "Could not read singleplayer worlds: " + ex.getMessage();
         }
