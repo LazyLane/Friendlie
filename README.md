@@ -30,8 +30,8 @@ gradle build
 
 For an IDE development run, use the ForgeGradle `runClient` task after workspace
 setup. The produced mod jar is in `build/libs/`. The Gradle build script pins
-ForgeGradle `2.3.10`. ForgeGradle 2.3 requires a published `userdev.jar` to
-compile; Forge did not publish that artifact for 1.12.2 builds `14.23.5.2848`
+ForgeGradle 2.3. ForgeGradle 2.3 requires a published `userdev.jar` to compile;
+Forge did not publish that artifact for 1.12.2 builds `14.23.5.2848`
 through `14.23.5.2860`. The project therefore compiles against `14.23.5.2847`,
 whose API is compatible with newer 1.12.2 Forge releases (including `2855+`).
 GitHub Actions publishes the jar as a workflow artifact. Its `build` task runs
