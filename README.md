@@ -30,7 +30,7 @@ gradle build
 
 For an IDE development run, use the ForgeGradle `runClient` task after workspace
 setup. The produced mod jar is in `build/libs/`. The Gradle build script pins
-Minecraft Forge `1.12.2-14.23.5.2855`. GitHub Actions publishes the jar as a
+Minecraft Forge `1.12.2-14.23.5.2860`. GitHub Actions publishes the jar as a
 workflow artifact. Its `build` task runs Gradle with JDK 8 and forks `javac`
 from JDK 17 using JDK 8's bootstrap classes.
 
