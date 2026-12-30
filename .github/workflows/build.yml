@@ -33,9 +33,18 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_8_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
-          gradle --no-daemon clean build \
-            -PfriendlieJava8Home="$JAVA_HOME_8_X64" \
-            -PfriendlieJava17Home="$JAVA_HOME_17_X64"
+          for attempt in 1 2 3; do
+            if gradle --no-daemon clean build \
+              -PfriendlieJava8Home="$JAVA_HOME_8_X64" \
+              -PfriendlieJava17Home="$JAVA_HOME_17_X64"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed on attempt $attempt; retrying dependency resolution."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
