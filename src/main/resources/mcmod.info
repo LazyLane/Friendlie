@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "friendlie",
+    "name": "Friendlie",
+    "description": "Friends, parties, and shared-world flows for Minecraft.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Friendlie"],
+    "credits": "",
+    "screenshots": [],
+    "parent": "",
+    "useDependencyInformation": true
+  }
+]
